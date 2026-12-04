@@ -4,16 +4,14 @@ if __name__ == "__main__":
     string = ""
     i = 1
 
-    while i < 6700:
-      if os.path.exists(f"out{i:04d}.jpg.txt"):
-        text = ""
-        with open(f"out{i:04d}.jpg.txt", 'r') as f:
-          for line in f:
-            text += line
-      
-        text = text.replace("\n", "\\n").replace(" ", "⠀")
-        string += f'''
-      
+    while os.path.exists(f"out{i:04d}.jpg.txt"):
+      text = ""
+      with open(f"out{i:04d}.jpg.txt", 'r') as f:
+        for line in f:
+          text += line
+    
+      text = text.replace("\n", "\\n").replace(" ", "⠀")
+      string += f'''
       {{
         "versions": [
           {{
@@ -43,17 +41,13 @@ if __name__ == "__main__":
           }}
         ],
         "currentlySelected": 0
-      }},
-      '''
-      else: break
+      }}{ os.path.exists(f"out{(i + 1):04d}.jpg.txt") and "," or ""}'''
       print(f"frame {i} done")
-
       i += 1
     
-    with open("bad apple save.txt", 'w') as f:
+    with open("0.conversation.json", 'w') as f:
             f.write(
-'''
-{
+'''{
   "name": "Bad Apple In LM Studio",
   "pinned": false,
   "createdAt": 0,
@@ -79,10 +73,8 @@ if __name__ == "__main__":
       "fields": []
     }
   }
-}
-''' )
+}''' )
     
     
     print("Oh we're done here!")
-    print("Remeber to remove the \",\" from the last instance!")
 
