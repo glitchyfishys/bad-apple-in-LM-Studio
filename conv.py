@@ -47,12 +47,12 @@ if __name__ == "__main__":
     
     with open("0.conversation.json", 'w') as f:
             f.write(
-'''{
+f'''{{
   "name": "Bad Apple In LM Studio",
   "pinned": false,
   "createdAt": 0,
   "preset": "@local:null",
-  "tokenCount": 268,
+  "tokenCount": {i - 1},
   "userLastMessagedAt": 0,
   "assistantLastMessagedAt": 0,
   "systemPrompt": "",
