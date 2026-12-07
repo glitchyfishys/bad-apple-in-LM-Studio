@@ -1,6 +1,6 @@
 If you are making something, use an image/video to ascii converter. Depending on file names and/or path, you may need to update the script to match it.
 
-Set the view mode to monospace for it to display properly.
+Set the view mode to monospace for it to display properly. Or plain text with a monospace font.
 
 If you see this character "⠀" (U+2800) you will need to change your font to one that hides it.
 
