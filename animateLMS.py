@@ -13,7 +13,6 @@ if __name__ == "__main__":
     
       text = text.replace("\n", "\\n").replace(" ", "⠀")
       print(f"frame {i} done")
-      i += 1
 
       with open("0.conversation.json", 'w') as f:
             f.write(f'''{{
@@ -75,6 +74,8 @@ if __name__ == "__main__":
 }''' )
       # LM Studio does not update fast enough to render every frame so it's slowed down a lot, ~0.033 should be normal speed
       time.sleep(0.5)
+      i += 1
+
     
     
     print("Oh we're done here!")
